@@ -35,18 +35,31 @@
       "properties": {
         "locations": [
           {
-            "locationName": "[parameters('location')]"
+            "locationName": "[parameters('location')]",
+            "failoverPriority": 0
           }
         ],
+        "consistencyPolicy": {
+          "defaultConsistencyLevel": "Session"
+        },
+        "enableAutomaticFailover": true,
+        "backupPolicy": {
+          "type": "Periodic",
+          "periodicModeProperties": {
+            "backupIntervalInMinutes": 240,
+            "backupRetentionIntervalInHours": 8
+          }
+        },
         "databaseAccountOfferType": "Standard",
-        "keyVaultKeyUri": "[parameters('keyVaultKeyUri')]"
+        "keyVaultKeyUri": "[if(empty(parameters('keyVaultKeyUri')), json('null'), parameters('keyVaultKeyUri'))]"
+      }
     },
     {
-      "name": "[parameters('databaseName')]",
-      "type": "Microsoft.DocumentDB/sqlDatabases",
+      "name": "[concat(parameters('accountName'), '/', parameters('databaseName'))]",
+      "type": "Microsoft.DocumentDB/databaseAccounts/sqlDatabases",
       "apiVersion": "2020-04-01",
       "dependsOn": [
-        "[parameters('accountName')]"
+        "[resourceId('Microsoft.DocumentDB/databaseAccounts', parameters('accountName'))]"
       ],
       "properties": {
         "resource": {
@@ -56,13 +69,13 @@
           "throughput": 400
         }
       }
-    }
+    },
     {
-      "name": "[parameters('containerName')]",
-      "type": "Microsoft.DocumentDB/containers",
+      "name": "[concat(parameters('accountName'), '/', parameters('databaseName'), '/', parameters('containerName'))]",
+      "type": "Microsoft.DocumentDB/databaseAccounts/sqlDatabases/containers",
       "apiVersion": "2020-04-01",
       "dependsOn": [
-        "[parameters('databaseName')]"
+        "[resourceId('Microsoft.DocumentDB/databaseAccounts/sqlDatabases', parameters('accountName'), parameters('databaseName'))]"
       ],
       "properties": {
         "resource": {

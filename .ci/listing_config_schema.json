@@ -1,80 +1,106 @@
 {
-  "$schema"    : "https://json-schema.org/draft/2020-12/schema",
-  "$id"        : "https://example.com/product.schema.json",
-  "title"      : "Azure Partner Center Listing Configurations",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://microsoft.com/schemas/partner-center-listing-config.schema.json",
+  "title": "Azure Partner Center Listing Configurations",
   "description": "A configuration for a product in the Azure Partner Center",
-  "type"       : "object",
-  "properties" : {
-    "offer_setup"            : {
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "offer_setup": {
       "description": "Azure Partner Center Submission Offer Setup settings",
-      "type"       : "object",
-      "properties" : {
-        "alias"    : {
-          "type": "string"
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "alias": {
+          "type": "string",
+          "minLength": 1
         },
         "testDrive": {
           "type": "boolean"
         },
-        "crm"      : {
-          "type": "string"
+        "crm": {
+          "type": "string",
+          "minLength": 1
         }
       },
-      "required"   : [
+      "required": [
         "alias"
       ]
     },
-    "property_settings"      : {
+    "property_settings": {
       "description": "Azure Partner Center Submission Property Settings",
-      "type"       : "object",
-      "properties" : {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
         "categories": {
-          "type" : "array",
+          "type": "array",
           "items": {
             "type": "object"
           }
         }
       }
     },
-    "offer_listing"          : {
+    "offer_listing": {
       "description": "Azure Partner Center Submission Offer Listing Settings",
-      "type"       : "object",
-      "properties" : {
-        "name"               : {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "summary": {
+          "type": "string",
+          "minLength": 1
+        },
+        "short_description": {
           "type": "string"
         },
-        "summary"            : {
-          "type": "string"
+        "description": {
+          "type": "string",
+          "minLength": 1
         },
-        "short_description"  : {
-          "type": "string"
-        },
-        "description"        : {
-          "type": "string"
-        },
-        "keywords"           : {
-          "type"     : "array",
-          "items"    : {
-            "type": "string"
+        "keywords": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
           },
-          "maxLength": 3
+          "maxItems": 3
         },
-        "listing_contacts"   : {
-          "type": "list"
+        "listing_contacts": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          }
         },
-        "listing_uris"       : {
-          "type": "list"
+        "listing_uris": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "format": "uri"
+          }
         },
-        "listing_logos"      : {
-          "type": "list"
+        "listing_logos": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          }
         },
         "listing_screenshots": {
-          "type": "list"
+          "type": "array",
+          "items": {
+            "type": "object"
+          }
         },
-        "listing_videos"     : {
-          "type": "list"
+        "listing_videos": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          }
         }
       },
-      "required"   : [
+      "required": [
         "name",
         "summary",
         "description",
@@ -84,259 +110,176 @@
         "listing_logos"
       ]
     },
-    "preview_audience"       : {
+    "preview_audience": {
       "description": "Azure Partner Center Submission Preview Audience Settings",
-      "type"       : "object",
-      "properties" : {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
         "subscriptions": {
-          "type"       : "array",
-          "items"      : {
-            "type": "string"
+          "type": "array",
+          "items": {
+            "type": "string",
+            "format": "uuid"
           },
-          "minItems"   : 1,
-          "maxItems"   : 10,
+          "minItems": 1,
+          "maxItems": 10,
           "uniqueItems": true
         }
       },
-      "required"   : [
+      "required": [
         "subscriptions"
       ]
     },
     "technical_configuration": {
       "description": "Azure Partner Center Submission Technical Configuration Settings",
-      "type"       : "object",
-      "properties" : {
-        "tenant_id"     : {
-          "type": "string"
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "tenant_id": {
+          "type": "string",
+          "format": "uuid"
         },
         "application_id": {
-          "type": "string"
+          "type": "string",
+          "format": "uuid"
         }
       }
     },
-    "plan_overview"          : {
+    "plan_overview": {
       "description": "Azure Partner Center Submission Plan Overview Settings",
-      "type"       : "array",
-      "items"      : {
-        "type"      : "object",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
         "properties": {
-          "type" : "array",
-          "items": {
-            "type"      : "object",
+          "plan_listing": {
+            "type": "object",
+            "additionalProperties": false,
             "properties": {
-              "plan_listing"            : {
-                "type"      : "object",
-                "properties": {
-                  "title"      : {
-                    "type": "string"
-                  },
-                  "summary"    : {
-                    "type": "string"
-                  },
-                  "description": {
-                    "type": "string"
-                  }
-                }
+              "title": {
+                "type": "string",
+                "minLength": 1
               },
-              "pricing_and_availability": {
-                "type"      : "object",
-                "properties": {
-                  "visibility"                 : {
-                    "type": "string",
-                    "enum": [
-                      "private",
-                      "public"
-                    ]
+              "summary": {
+                "type": "string"
+              },
+              "description": {
+                "type": "string"
+              }
+            }
+          },
+          "pricing_and_availability": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "visibility": {
+                "type": "string",
+                "enum": [
+                  "private",
+                  "public"
+                ]
+              },
+              "azure_private_subscriptions": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "ID": {
+                      "type": "string",
+                      "format": "uuid"
+                    },
+                    "Description": {
+                      "type": "string"
+                    }
                   },
-                  "azure_private_subscriptions": {
-                    "type" : "array",
-                    "items": {
-                      "type"      : "object",
-                      "properties": {
-                        "ID"         : {
-                          "type": "string"
-                        },
-                        "Description": {
-                          "type": "string"
-                        }
-                      },
-                      "required"  : [
-                        "ID"
+                  "required": [
+                    "ID"
+                  ]
+                }
+              }
+            }
+          },
+          "technical_configuration": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "version": {
+                "type": "string",
+                "minLength": 1
+              },
+              "allowedCustomerActions": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "maxItems": 1
+              },
+              "allowedDataActions": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "maxItems": 1
+              },
+              "tenant_id": {
+                "type": "string",
+                "format": "uuid"
+              },
+              "authorizations": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "format": "uuid"
+                    },
+                    "role": {
+                      "type": "string",
+                      "enum": [
+                        "Owner",
+                        "Contributor"
                       ]
                     }
-                  }
-                }
-              },
-              "technical_configuration" : {
-                "type"      : "object",
-                "properties": {
-                  "version"               : {
-                    "type": "string"
                   },
-                  "allowedCustomerActions": {
-                    "type"     : "array",
-                    "items"    : {
-                      "type": "string"
-                    },
-                    "maxLength": 1
-                  },
-                  "allowedDataActions"    : {
-                    "type"     : "array",
-                    "items"    : {
-                      "type": "string"
-                    },
-                    "maxLength": 1
-                  },
-                  "tenant_id"             : {
-                    "type": "string"
-                  },
-                  "authorizations"        : {
-                    "type"     : "array",
-                    "items"    : {
-                      "type"      : "object",
-                      "properties": {
-                        "id"  : {
-                          "type": "string"
-                        },
-                        "role": {
-                          "type": "string",
-                          "enum": [
-                            "Owner",
-                            "Contributor"
-                          ]
-                        }
-                      }
-                    },
-                    "minLength": 1,
-                    "maxLength": 10
-                  },
-                  "policy_settings"       : {
-                    "type": "array"
-                  }
-                },
-                "required"  : [
-                  "version"
-                ]
-              }
-            }
-          }
-        }
-      },
-      "properties" : {
-        "type" : "array",
-        "items": {
-          "type"      : "object",
-          "properties": {
-            "plan_listing"            : {
-              "type"      : "object",
-              "properties": {
-                "title"      : {
-                  "type": "string"
-                },
-                "summary"    : {
-                  "type": "string"
-                },
-                "description": {
-                  "type": "string"
-                }
-              }
-            },
-            "pricing_and_availability": {
-              "type"      : "object",
-              "properties": {
-                "visibility"                 : {
-                  "type": "string",
-                  "enum": [
-                    "private",
-                    "public"
+                  "required": [
+                    "id",
+                    "role"
                   ]
                 },
-                "azure_private_subscriptions": {
-                  "type" : "array",
-                  "items": {
-                    "type"      : "object",
-                    "properties": {
-                      "ID"         : {
-                        "type": "string"
-                      },
-                      "Description": {
-                        "type": "string"
-                      }
-                    },
-                    "required"  : [
-                      "ID"
-                    ]
-                  }
+                "minItems": 1,
+                "maxItems": 10
+              },
+              "policy_settings": {
+                "type": "array",
+                "items": {
+                  "type": "object"
                 }
               }
             },
-            "technical_configuration" : {
-              "type"      : "object",
-              "properties": {
-                "version"               : {
-                  "type": "string"
-                },
-                "allowedCustomerActions": {
-                  "type"     : "array",
-                  "items"    : {
-                    "type": "string"
-                  },
-                  "maxLength": 1
-                },
-                "allowedDataActions"    : {
-                  "type"     : "array",
-                  "items"    : {
-                    "type": "string"
-                  },
-                  "maxLength": 1
-                },
-                "tenant_id"             : {
-                  "type": "string"
-                },
-                "authorizations"        : {
-                  "type"     : "array",
-                  "items"    : {
-                    "type"      : "object",
-                    "properties": {
-                      "id"  : {
-                        "type": "string"
-                      },
-                      "role": {
-                        "type": "string",
-                        "enum": [
-                          "Owner",
-                          "Contributor"
-                        ]
-                      }
-                    }
-                  },
-                  "minLength": 1,
-                  "maxLength": 10
-                },
-                "policy_settings"       : {
-                  "type": "array"
-                }
-              },
-              "required"  : [
-                "version"
-              ]
-            }
+            "required": [
+              "version"
+            ]
           }
         }
       }
     },
-    "co-sell"                : {
+    "co-sell": {
       "description": "Azure Partner Center Submission Co-sell Settings",
-      "type"       : "object",
-      "properties" : {}
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {}
     },
-    "resell"                 : {
+    "resell": {
       "description": "Azure Partner Center Submission Resell Settings",
-      "type"       : "object",
-      "properties" : {}
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {}
     }
   },
-  "required"   : [
+  "required": [
     "offer_setup",
     "property_settings",
     "offer_listing",

@@ -37,11 +37,12 @@ steps:
     timeoutInMinutes: ${{parameters.timeoutInMinutes}}
     failOnStderr: True
     inlineScript: |
+      set -euo pipefail
       source activate ${{parameters.conda}}
       export PYTHONPATH=${{parameters.python_path}}:${PYTHONPATH}      
       cd ${{parameters.location}}
-      echo Execute ${{parameters.notebook}}
-      for notebook in ${{parameters.notebooks}}; do papermill $notebook output.ipynb \
+      echo "Execute ${{parameters.notebooks}}"
+      for notebook in ${{parameters.notebooks}}; do papermill "$notebook" "${notebook%.ipynb}_output.ipynb" \
         --log-output \
         --no-progress-bar \
         -k python3 \
